@@ -1,0 +1,44 @@
+<div class="login-page">
+  <!-- Brand -->
+  <div class="login-brand">
+    <span class="logo-a">A</span><span class="logo-udit">udit</span><span class="logo-x">X</span>
+  </div>
+
+  <!-- Login Card -->
+  <mat-card class="login-card">
+    <div class="icon-wrapper">
+      <mat-icon class="shield-icon">verified_user</mat-icon>
+    </div>
+
+    <h1 class="title">Audit Exception Manager</h1>
+
+    <p class="subtitle">
+      Select one of these roles to begin your journey
+    </p>
+
+    <mat-form-field appearance="outline" class="role-select">
+      <mat-label>Demo Login - Select Role</mat-label>
+      <mat-select>
+        <mat-option value="admin">Administrator</mat-option>
+        <mat-option value="auditor">Auditor</mat-option>
+        <mat-option value="auditee">Auditee</mat-option>
+        <mat-option value="group-head">Group Head</mat-option>
+        <mat-option value="regional-head">Regional Head</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      color="primary"
+      class="login-btn"
+      (click)="login()"
+    >
+      Login with Active Directory
+    </button>
+
+    <p class="footnote">
+      In production, this would authenticate against your organization's
+      Active Directory
+    </p>
+  </mat-card>
+</div>

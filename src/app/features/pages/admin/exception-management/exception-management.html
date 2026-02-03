@@ -1,0 +1,140 @@
+<div class="exception-management">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-icon">
+      <mat-icon>settings</mat-icon>
+    </div>
+    <div class="header-content">
+      <h1 class="page-title">Exceptions Management</h1>
+      <p class="page-subtitle">Configure processes, categories, and exception types</p>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <mat-tab-group class="management-tabs" [(selectedIndex)]="selectedTabIndex">
+    <!-- Process Management Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>folder</mat-icon>
+        <span>Process Management</span>
+      </ng-template>
+      
+      <div class="tab-content">
+        <div class="content-header">
+          <div class="content-header-text">
+            <h2 class="content-title">Manage Processes</h2>
+            <p class="content-subtitle">Define the audit processes in your organization</p>
+          </div>
+          <button mat-flat-button color="primary" class="add-btn" (click)="openAddProcessDialog()">
+            <mat-icon>add</mat-icon>
+            Add Process
+          </button>
+        </div>
+
+        <!-- Process Table -->
+        <div class="table-container">
+          <table mat-table [dataSource]="processDataSource" class="process-table">
+            <!-- Process ID Column -->
+            <ng-container matColumnDef="processId">
+              <th mat-header-cell *matHeaderCellDef>PROCESS ID</th>
+              <td mat-cell *matCellDef="let process">{{ process.processId }}</td>
+            </ng-container>
+
+            <!-- Name Column -->
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>NAME</th>
+              <td mat-cell *matCellDef="let process">{{ process.name }}</td>
+            </ng-container>
+
+            <!-- Description Column -->
+            <ng-container matColumnDef="description">
+              <th mat-header-cell *matHeaderCellDef>DESCRIPTION</th>
+              <td mat-cell *matCellDef="let process">{{ process.description }}</td>
+            </ng-container>
+
+            <!-- Department Column -->
+            <ng-container matColumnDef="department">
+              <th mat-header-cell *matHeaderCellDef>DEPARTMENT</th>
+              <td mat-cell *matCellDef="let process">{{ process.department }}</td>
+            </ng-container>
+
+            <!-- Date Created Column -->
+            <ng-container matColumnDef="dateCreated">
+              <th mat-header-cell *matHeaderCellDef>DATE CREATED</th>
+              <td mat-cell *matCellDef="let process">{{ process.dateCreated }}</td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>ACTIONS</th>
+              <td mat-cell *matCellDef="let process">
+                <button mat-icon-button [matMenuTriggerFor]="menu" class="action-btn">
+                  <mat-icon>more_horiz</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                  <button mat-menu-item>
+                    <mat-icon>edit</mat-icon>
+                    <span>Edit</span>
+                  </button>
+                  <button mat-menu-item>
+                    <mat-icon>delete</mat-icon>
+                    <span>Delete</span>
+                  </button>
+                </mat-menu>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Category Management Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>label</mat-icon>
+        <span>Category Management</span>
+      </ng-template>
+      
+      <div class="tab-content">
+        <div class="content-header">
+          <div class="content-header-text">
+            <h2 class="content-title">Manage Categories</h2>
+            <p class="content-subtitle">Define exception categories</p>
+          </div>
+          <button mat-flat-button color="primary" class="add-btn">
+            <mat-icon>add</mat-icon>
+            Add Category
+          </button>
+        </div>
+        <!-- Category table will go here -->
+        <p class="placeholder-text">Category management content coming soon...</p>
+      </div>
+    </mat-tab>
+
+    <!-- Exceptions Management Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>description</mat-icon>
+        <span>Exceptions Management</span>
+      </ng-template>
+      
+      <div class="tab-content">
+        <div class="content-header">
+          <div class="content-header-text">
+            <h2 class="content-title">Manage Exception Types</h2>
+            <p class="content-subtitle">Define exception types and their properties</p>
+          </div>
+          <button mat-flat-button color="primary" class="add-btn">
+            <mat-icon>add</mat-icon>
+            Add Exception
+          </button>
+        </div>
+        <!-- Exceptions table will go here -->
+        <p class="placeholder-text">Exceptions management content coming soon...</p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

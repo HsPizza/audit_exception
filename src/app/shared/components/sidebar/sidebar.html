@@ -1,0 +1,49 @@
+<aside class="sidebar">
+  <!-- Brand -->
+  <div class="sidebar-brand">
+    <span class="logo-a">A</span>
+    <span class="logo-text">udit</span>
+    <span class="logo-x">X</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+      <mat-icon>dashboard</mat-icon>
+      <span class="nav-text">Dashboard</span>
+    </a>
+
+    <a routerLink="/admin/exception-management" routerLinkActive="active" class="nav-item">
+      <mat-icon>settings</mat-icon>
+      <span class="nav-text">Exception Management</span>
+    </a>
+
+    <a routerLink="/admin/initiation-review" routerLinkActive="active" class="nav-item">
+      <mat-icon>assignment</mat-icon>
+      <span class="nav-text">Initiation Review</span>
+    </a>
+
+    <a routerLink="/admin/exception-monitoring" routerLinkActive="active" class="nav-item">
+      <mat-icon>trending_up</mat-icon>
+      <span class="nav-text">Exception Monitoring</span>
+    </a>
+
+    <a routerLink="/admin/reports" routerLinkActive="active" class="nav-item">
+      <mat-icon>description</mat-icon>
+      <span class="nav-text">Reports</span>
+    </a>
+  </nav>
+
+  <!-- Footer (ALWAYS visible) -->
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-name">Olakitan Oluwatosin</div>
+      <div class="user-role">Admin</div>
+    </div>
+
+    <button mat-button class="logout-btn" (click)="onLogout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </div>
+</aside>

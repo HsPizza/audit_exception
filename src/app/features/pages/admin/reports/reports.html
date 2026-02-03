@@ -1,0 +1,233 @@
+<div class="reports-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <div class="header-left">
+      <mat-icon class="header-icon">description</mat-icon>
+      <div class="header-content">
+        <h1>Exception Reports</h1>
+      </div>
+    </div>
+    <button mat-raised-button color="primary" (click)="exportReport()">
+      <mat-icon>file_download</mat-icon>
+      Export Report
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-label">Total Exceptions</div>
+        <div class="stat-value">{{ totalExceptions }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-label">Open</div>
+        <div class="stat-value open">{{ openExceptions }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-label">In Progress</div>
+        <div class="stat-value progress">{{ inProgressExceptions }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-label">Closed</div>
+        <div class="stat-value closed">{{ closedExceptions }}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Filters Section -->
+  <mat-card class="filter-card">
+    <mat-card-header>
+      <div class="filter-header">
+        <mat-icon>filter_list</mat-icon>
+        <mat-card-title>Filters</mat-card-title>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="filter-row">
+        <mat-form-field appearance="outline" class="date-field">
+          <mat-label>Start Date</mat-label>
+          <input matInput [matDatepicker]="startPicker" [(ngModel)]="startDate">
+          <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+          <mat-datepicker #startPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="date-field">
+          <mat-label>End Date</mat-label>
+          <input matInput [matDatepicker]="endPicker" [(ngModel)]="endDate">
+          <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+          <mat-datepicker #endPicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select [(ngModel)]="selectedStatus">
+            <mat-option value="">All Status</mat-option>
+            <mat-option *ngFor="let status of statuses" [value]="status">
+              {{ status | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Risk Rating</mat-label>
+          <mat-select [(ngModel)]="selectedRisk">
+            <mat-option value="">All Risk Levels</mat-option>
+            <mat-option *ngFor="let risk of riskLevels" [value]="risk">
+              {{ risk | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Department</mat-label>
+          <mat-select [(ngModel)]="selectedDepartment">
+            <mat-option value="">All Departments</mat-option>
+            <mat-option *ngFor="let dept of departments" [value]="dept">
+              {{ dept }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Auditee Staff ID</mat-label>
+          <input matInput [(ngModel)]="searchAuditeeText" placeholder="Search by staff ID...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-actions" *ngIf="startDate || endDate || selectedStatus || selectedRisk || selectedDepartment || searchAuditeeText">
+        <button mat-stroked-button (click)="clearFilters()">
+          <mat-icon>clear</mat-icon>
+          Clear Filters
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Risk Analysis Section -->
+  <mat-card class="risk-analysis-card">
+    <mat-card-header>
+      <mat-card-title>Risk Analysis</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="risk-grid">
+        <div class="risk-item high-risk">
+          <div class="risk-label">High Risk</div>
+          <div class="risk-count">{{ highRiskCount }}</div>
+          <div class="risk-percentage">{{ highRiskPercentage }}%</div>
+        </div>
+
+        <div class="risk-item medium-risk">
+          <div class="risk-label">Medium Risk</div>
+          <div class="risk-count">{{ mediumRiskCount }}</div>
+          <div class="risk-percentage">{{ mediumRiskPercentage }}%</div>
+        </div>
+
+        <div class="risk-item low-risk">
+          <div class="risk-label">Low Risk</div>
+          <div class="risk-count">{{ lowRiskCount }}</div>
+          <div class="risk-percentage">{{ lowRiskPercentage }}%</div>
+        </div>
+      </div>
+
+      <div class="overdue-alert" *ngIf="overdueCount > 0">
+        <mat-icon>warning</mat-icon>
+        <span>{{ overdueCount }} exceptions are overdue</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Detailed Report Table -->
+  <mat-card class="report-table-card">
+    <mat-card-header>
+      <div class="table-header">
+        <mat-icon>description</mat-icon>
+        <mat-card-title>Detailed Report ({{ getFilteredExceptions().length }} records)</mat-card-title>
+      </div>
+    </mat-card-header>
+    
+    <div class="table-container">
+      <table mat-table [dataSource]="getFilteredExceptions()" class="report-table">
+        
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let exception">
+            <strong>{{ exception.id }}</strong>
+          </td>
+        </ng-container>
+
+        <!-- Process Column -->
+        <ng-container matColumnDef="process">
+          <th mat-header-cell *matHeaderCellDef>PROCESS</th>
+          <td mat-cell *matCellDef="let exception">{{ exception.process }}</td>
+        </ng-container>
+
+        <!-- Department Column -->
+        <ng-container matColumnDef="department">
+          <th mat-header-cell *matHeaderCellDef>DEPARTMENT</th>
+          <td mat-cell *matCellDef="let exception">{{ exception.department }}</td>
+        </ng-container>
+
+        <!-- Auditee Column -->
+        <ng-container matColumnDef="auditee">
+          <th mat-header-cell *matHeaderCellDef>AUDITEE</th>
+          <td mat-cell *matCellDef="let exception">{{ exception.auditee }}</td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>STATUS</th>
+          <td mat-cell *matCellDef="let exception">
+            <span class="status-badge" [class]="exception.status">
+              {{ exception.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Risk Column -->
+        <ng-container matColumnDef="risk">
+          <th mat-header-cell *matHeaderCellDef>RISK</th>
+          <td mat-cell *matCellDef="let exception">
+            <span class="risk-badge" [class]="exception.risk">
+              {{ exception.risk }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Created Column -->
+        <ng-container matColumnDef="created">
+          <th mat-header-cell *matHeaderCellDef>CREATED</th>
+          <td mat-cell *matCellDef="let exception">
+            {{ exception.created | date: 'M/d/yyyy' }}
+          </td>
+        </ng-container>
+
+        <!-- Expected Closure Column -->
+        <ng-container matColumnDef="expectedClosure">
+          <th mat-header-cell *matHeaderCellDef>EXPECTED CLOSURE</th>
+          <td mat-cell *matCellDef="let exception">
+            {{ exception.expectedClosure | date: 'M/d/yyyy' }}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="report-row"></tr>
+      </table>
+    </div>
+  </mat-card>
+</div>

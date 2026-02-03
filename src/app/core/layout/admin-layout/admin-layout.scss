@@ -1,0 +1,21 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #FEFEFE;
+  font-family: 'Aeonik', sans-serif;
+  overflow-x: hidden;
+}
+
+.main-content {
+  margin-left: 80px;
+  padding: 98px 211px;
+  gap: 14px;
+  min-height: 100vh;
+  background: #fcfcfc;
+  transition: margin-left 0.3s ease;
+}
+
+/* Sidebar hover pushes content */
+app-sidebar:hover + .main-content {
+  margin-left: 280px;
+}
